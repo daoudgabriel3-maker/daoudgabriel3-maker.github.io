@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#040814"/>
+      <stop offset="60%" stop-color="#0a162e"/>
+      <stop offset="100%" stop-color="#170d30"/>
+    </linearGradient>
+    <linearGradient id="raceline" x1="90" y1="420" x2="700" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00ff9d"/>
+      <stop offset="48%" stop-color="#ffb800"/>
+      <stop offset="85%" stop-color="#ff2a5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Sweeping Grand Prix Apex Curbs & Track -->
+  <path d="M-30 440 Q 260 350 410 220 T 790 70" stroke="#1e293b" stroke-width="150" stroke-linecap="round" fill="none"/>
+  <path d="M-30 440 Q 260 350 410 220 T 790 70" stroke="#0b1120" stroke-width="126" stroke-linecap="round" fill="none"/>
+
+  <!-- Dynamic AI Racing Line Ribbon (Green -> Amber -> Red Braking Zone) -->
+  <path d="M30 430 Q 275 345 415 220 T 760 75" stroke="url(#raceline)" stroke-width="12" stroke-linecap="round" fill="none"/>
+
+  <!-- Holographic Aero Downforce Streamlines -->
+  <g stroke="#00f0ff" stroke-opacity="0.55" stroke-width="2" fill="none">
+    <path d="M210 355 C 290 300, 360 275, 455 215"/>
+    <path d="M235 375 C 315 320, 385 295, 475 235"/>
+    <path d="M190 335 C 275 280, 345 255, 435 195"/>
+  </g>
+
+  <!-- Stylized Top-3/4 Formula 1 Car on the Racing Line -->
+  <g transform="translate(365, 248) rotate(-36)">
+    <!-- Rear DRS Wing -->
+    <rect x="-72" y="-32" width="16" height="64" rx="3" fill="#0f172a" stroke="#00f0ff" stroke-width="2.2"/>
+    <!-- Wheels -->
+    <rect x="-52" y="-42" width="28" height="14" rx="4" fill="#04070f" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="-52" y="28" width="28" height="14" rx="4" fill="#04070f" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="36" y="-38" width="26" height="12" rx="4" fill="#04070f" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="36" y="26" width="26" height="12" rx="4" fill="#04070f" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Carbon & Cyan Sidepods + Nosecone -->
+    <path d="M-55 -16 L10 -22 L82 -4 L82 4 L10 22 L-55 16 Z" fill="#0e1a35" stroke="#00f0ff" stroke-width="2.4"/>
+    <!-- Halo & Cockpit -->
+    <ellipse cx="-4" cy="0" rx="18" ry="9" fill="#03060c" stroke="#00ff9d" stroke-width="2"/>
+    <!-- Front Wing -->
+    <rect x="68" y="-36" width="12" height="72" rx="3" fill="#0f172a" stroke="#00ff9d" stroke-width="2"/>
+  </g>
+</svg>

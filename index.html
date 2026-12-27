@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GABRIEL // AI Gaming & Real-Time Visualization Lab</title>
+  <meta name="description" content="Gabriel (daoudgabriel3-maker) — Indie game creator exploring AI for gaming, physics sandboxes, and real-time 3D visualizations in Unreal Engine 5, C++, and Python." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient scanline & glow overlays -->
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-violet" aria-hidden="true"></div>
+
+  <!-- Top Telemetry Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Gabriel GD-Maker Home">
+        <span class="brand-hex">
+          <svg viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+            <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" stroke="url(#navGrad)" stroke-width="2.2" fill="rgba(0,240,255,0.08)" />
+            <path d="M13 15H23M13 15V25H24V20H19" stroke="#00f0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="27.5" cy="15" r="2.2" fill="#ff2a5f" />
+            <defs>
+              <linearGradient id="navGrad" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#00f0ff" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">GABRIEL</span>
+          <span class="brand-sub">// GD-MAKER LAB</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#ai-lab" class="nav-link">AI Vis Lab</a>
+        <a href="#projects" class="nav-link">Game Concepts</a>
+        <a href="#concept-studio" class="nav-link">Concept Builder</a>
+        <a href="#arsenal" class="nav-link">Tech Arsenal</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="sfxToggleBtn" class="hud-chip-btn" aria-pressed="false" title="Toggle procedural synth sound effects">
+          <span class="dot" id="sfxDot"></span>
+          <span id="sfxLabel">SYNTH SFX: OFF</span>
+        </button>
+        <a href="https://github.com/daoudgabriel3-maker" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION WITH LIVE 3D NEON CYBER-CITY CANVAS -->
+    <section class="hero-section">
+      <canvas id="heroCanvas" aria-label="Interactive 3D Cyber-City and AI Telemetry Horizon"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>PLAYER 01 ONLINE • LVL 13 CREATOR • AI + GAME DEV</span>
+          </div>
+
+          <h1 class="hero-title">
+            EXPLORING <span class="text-gradient">AI FOR GAMING</span> &amp; NEXT-GEN <span class="text-cyan">VISUALIZATIONS</span>
+          </h1>
+
+          <p class="hero-lead">
+            Hey! I'm <strong>Gabriel</strong> (<code>@daoudgabriel3-maker</code>) — a 13-year-old game builder creating open-world racing systems, AI pursuit brains, dynamic telemetry lines, and physics sandboxes in <strong>Unreal Engine 5</strong>, <strong>C++</strong>, and <strong>Python</strong>.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#ai-lab" class="btn btn-primary">
+              <span>▶ Launch Interactive AI Lab</span>
+            </a>
+            <a href="#projects" class="btn btn-secondary">
+              <span>Explore Game Concepts</span>
+            </a>
+          </div>
+
+          <!-- Interactive Hero Telemetry & Nitro Bar -->
+          <div class="hero-hud-bar" role="region" aria-label="Hero Horizon Controls">
+            <button type="button" id="nitroBtn" class="nitro-btn" title="Hold mouse or press Shift for Nitro Overdrive!">
+              <span class="nitro-icon">⚡</span>
+              <span>HOLD NITRO</span>
+            </button>
+
+            <div class="hud-readout">
+              <span class="hud-label">SPEED</span>
+              <span class="hud-val" id="heroSpeedVal">148 KM/H</span>
+            </div>
+
+            <div class="hud-readout">
+              <span class="hud-label">N2O TANK</span>
+              <div class="n2o-meter">
+                <div class="n2o-fill" id="heroNitroFill"></div>
+              </div>
+            </div>
+
+            <div class="biome-switcher" role="group" aria-label="City Weather Mode">
+              <button type="button" class="biome-btn active" data-biome="neon">NEON NIGHT</button>
+              <button type="button" class="biome-btn" data-biome="storm">STORM FX</button>
+              <button type="button" class="biome-btn" data-biome="solar">CYBER GRID</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Geometric Holo-Core Emblem Card (No Personal Photo Needed!) -->
+        <aside class="holo-card" aria-label="Creator Telemetry Card">
+          <div class="holo-card-header">
+            <span class="mono-tag">ID // DAOUDGABRIEL3-MAKER</span>
+            <span class="live-tag">● ACTIVE BUILD</span>
+          </div>
+
+          <div class="holo-core-wrap">
+            <canvas id="holoEmblemCanvas" width="280" height="240" aria-label="3D Rotating AI Core Visualization"></canvas>
+            <div class="holo-overlay-hint">DRAG OR HOVER CORE</div>
+          </div>
+
+          <div class="holo-stats-grid">
+            <div class="holo-stat">
+              <span class="stat-k">PRIMARY ENGINE</span>
+              <span class="stat-v">Unreal Engine 5</span>
+            </div>
+            <div class="holo-stat">
+              <span class="stat-k">CODE &amp; SHADERS</span>
+              <span class="stat-v">C++ • Python • HLSL</span>
+            </div>
+            <div class="holo-stat">
+              <span class="stat-k">CURRENT FOCUS</span>
+              <span class="stat-v">AI Gameplay &amp; 3D Vis</span>
+            </div>
+            <div class="holo-stat">
+              <span class="stat-k">CONCEPT VAULT</span>
+              <span class="stat-v" id="heroConceptCount">4 Playable Ideas</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE AI & PHYSICS VISUALIZATION LAB -->
+    <section id="ai-lab" class="section lab-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">// REAL-TIME INTERACTIVE SANDBOX</span>
+            <h2 class="section-title">AI &amp; GAME <span class="text-cyan">VISUALIZATION LAB</span></h2>
+          </div>
+          <p class="section-desc">
+            Test real algorithms inspired directly by my Unreal Engine 5 projects — compute live F1 braking zones, evade coordinated AI police interceptors, or trigger slow-motion physics shockwaves right in your browser.
+          </p>
+        </div>
+
+        <div class="lab-console">
+          <!-- Mode Tabs -->
+          <div class="lab-tabs" role="tablist" aria-label="Simulation Modes">
+            <button type="button" class="lab-tab active" role="tab" aria-selected="true" data-mode="f1">
+              <span class="tab-badge">01</span>
+              <span class="tab-info">
+                <strong>F1 AI Racing Line &amp; Aero</strong>
+                <small>Dynamic Braking Spline &amp; Downforce Sim</small>
+              </span>
+            </button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-mode="chase">
+              <span class="tab-badge">02</span>
+              <span class="tab-info">
+                <strong>City Rush: AI Pursuit Radar</strong>
+                <small>Playable Box-In Police AI &amp; Air-One Spotlight</small>
+              </span>
+            </button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-mode="physics">
+              <span class="tab-badge">03</span>
+              <span class="tab-info">
+                <strong>Mover 5.8: Physics &amp; Bullet-Time</strong>
+                <small>Interactive Shockwaves, Vectors &amp; Bodycam HUD</small>
+              </span>
+            </button>
+          </div>
+
+          <!-- Live Viewport + Telemetry Bar -->
+          <div class="lab-stage-wrap">
+            <div class="lab-hud-top">
+              <div class="lab-telemetry-pills" id="labTelemetryStrip">
+                <!-- Populated live at 60fps by ai-lab.js -->
+              </div>
+              <div class="lab-hint-pill" id="labControlHint">
+                Adjust sliders below to recompute AI braking zones live
+              </div>
+            </div>
+
+            <div class="lab-canvas-container">
+              <canvas id="labCanvas" width="1100" height="540"></canvas>
+            </div>
+
+            <!-- Dynamic Controls Bar per Simulation -->
+            <div class="lab-controls-panel" id="labControlsPanel">
+              <!-- Populated dynamically when switching modes -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME CONCEPTS & PROJECT VAULT -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">// PROTOTYPES &amp; WORLD CONCEPTS</span>
+            <h2 class="section-title">GAME <span class="text-gradient">CONCEPT VAULT</span></h2>
+          </div>
+          <p class="section-desc">
+            Samples from the games, plugins, and mechanics I'm building right now. Click any concept card to inspect its technical blueprint, AI systems, and next milestones.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar" role="tablist" aria-label="Filter game concepts">
+          <button type="button" class="filter-btn active" data-filter="all">All Concepts</button>
+          <button type="button" class="filter-btn" data-filter="open-world">Open World</button>
+          <button type="button" class="filter-btn" data-filter="ai-sim">AI &amp; Motorsport</button>
+          <button type="button" class="filter-btn" data-filter="physics">Physics &amp; Tactical</button>
+          <button type="button" class="filter-btn" data-filter="parkour">Parkour Action</button>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Rendered from js/projects-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CONCEPT BUILDER STUDIO (SO GABRIEL CAN EASILY ADD NEW GAME CONCEPTS!) -->
+    <section id="concept-studio" class="section studio-section">
+      <div class="container">
+        <div class="studio-box">
+          <div class="studio-intro">
+            <span class="eyebrow">// EXPAND YOUR PORTFOLIO</span>
+            <h2 class="section-title">NEW <span class="text-cyan">CONCEPT BUILDER</span></h2>
+            <p>
+              Got a new game idea or AI experiment? Draft it right here to preview how it looks in your Concept Vault immediately — and copy the ready-made code block to paste into <code>js/projects-data.js</code> on GitHub!
+            </p>
+            <div class="studio-steps">
+              <div class="s-step"><span>1</span> Fill out your new game concept details</div>
+              <div class="s-step"><span>2</span> Click <strong>Add Live Preview Card</strong> to test it on this page</div>
+              <div class="s-step"><span>3</span> Copy the generated snippet into <code>js/projects-data.js</code> to publish permanently</div>
+            </div>
+          </div>
+
+          <form id="conceptBuilderForm" class="studio-form">
+            <div class="form-row">
+              <label>
+                <span>Concept Title</span>
+                <input type="text" id="cbTitle" placeholder="e.g. Mecha Drift: Neural Arena" required maxlength="60" />
+              </label>
+              <label>
+                <span>Category</span>
+                <select id="cbCategory">
+                  <option value="open-world">Open World</option>
+                  <option value="ai-sim">AI &amp; Motorsport</option>
+                  <option value="physics">Physics &amp; Tactical</option>
+                  <option value="parkour">Parkour Action</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                <span>Status Badge</span>
+                <select id="cbStatus">
+                  <option value="CONCEPT LAB">CONCEPT LAB</option>
+                  <option value="UE5 PROTOTYPE">UE5 PROTOTYPE</option>
+                  <option value="IN DEVELOPMENT">IN DEVELOPMENT</option>
+                  <option value="GITHUB REPO LIVE">GITHUB REPO LIVE</option>
+                </select>
+              </label>
+              <label>
+                <span>Tech Tags (comma-separated)</span>
+                <input type="text" id="cbTags" placeholder="UE5, AI Agents, C++, Shaders" value="UE5, AI Systems, C++" maxlength="80" />
+              </label>
+            </div>
+
+            <label>
+              <span>Elevator Pitch &amp; AI / Visualization Hook</span>
+              <textarea id="cbSummary" rows="3" placeholder="Describe what makes the gameplay, AI behavior, or visual effects awesome..." required maxlength="320"></textarea>
+            </label>
+
+            <label>
+              <span>GitHub Repo Link (optional)</span>
+              <input type="url" id="cbRepo" placeholder="https://github.com/daoudgabriel3-maker/..." />
+            </label>
+
+            <div class="studio-actions">
+              <button type="submit" class="btn btn-primary">+ Add Live Preview Card</button>
+              <button type="button" id="copyJsonBtn" class="btn btn-secondary">Copy Code for GitHub</button>
+              <button type="button" id="clearCustomBtn" class="btn btn-ghost" title="Clear browser-saved preview cards">Reset Previews</button>
+            </div>
+
+            <pre id="cbCodeOutput" class="code-preview" hidden></pre>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH ARSENAL & CREATOR PROFILE -->
+    <section id="arsenal" class="section arsenal-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">// TOOLS, ENGINES &amp; EXPLORATION</span>
+            <h2 class="section-title">CREATOR <span class="text-gradient">TECH ARSENAL</span></h2>
+          </div>
+          <p class="section-desc">
+            Combining game engines, real-time physics, procedural shaders, and AI assistants to build bigger ideas faster.
+          </p>
+        </div>
+
+        <div class="arsenal-grid">
+          <article class="arsenal-card">
+            <div class="arsenal-icon">🎮</div>
+            <h3>Unreal Engine 5</h3>
+            <p>Building in City Sample, Chaos Vehicles, Enhanced Input, Mover 5.8 locomotion, MassTraffic, and Niagara particle FX.</p>
+            <div class="xp-bar"><span style="width: 90%"></span></div>
+            <span class="xp-meta">WORLD BUILDING &amp; GAMEPLAY</span>
+          </article>
+
+          <article class="arsenal-card">
+            <div class="arsenal-icon">🧠</div>
+            <h3>AI for Gaming &amp; Sim</h3>
+            <p>Designing dynamic racing-line solvers, coordinated police pursuit roles, adaptive AI opponents, and AI-assisted code workflows.</p>
+            <div class="xp-bar"><span style="width: 88%"></span></div>
+            <span class="xp-meta">AUTONOMOUS AGENTS &amp; TELEMETRY</span>
+          </article>
+
+          <article class="arsenal-card">
+            <div class="arsenal-icon">⚡</div>
+            <h3>C++ &amp; Python Systems</h3>
+            <p>Writing custom UE5 plugins, game modes, procedural engine sound synthesizers, minimap GPS routers, and editor automation scripts.</p>
+            <div class="xp-bar"><span style="width: 82%"></span></div>
+            <span class="xp-meta">SYSTEMS ARCHITECTURE</span>
+          </article>
+
+          <article class="arsenal-card">
+            <div class="arsenal-icon">✨</div>
+            <h3>3D &amp; Visual Shaders</h3>
+            <p>Exploring Blender 5.2, custom HLSL vehicle livery &amp; flame shaders, dynamic storm lightning, bodycam optics, and Web Canvas 3D.</p>
+            <div class="xp-bar"><span style="width: 85%"></span></div>
+            <span class="xp-meta">SHADERS, VFX &amp; 3D PIPELINE</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PROJECT BLUEPRINT DETAIL MODAL -->
+  <div class="modal-backdrop" id="blueprintModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close Blueprint">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>GABRIEL // GD-MAKER LAB</strong>
+        <p>Built for exploring AI, Game Concepts &amp; Real-Time Visualizations • First Edition Front Page</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/daoudgabriel3-maker" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+        <a href="https://github.com/daoudgabriel3-maker/CityGame" target="_blank" rel="noopener noreferrer">CityGame Repo ↗</a>
+        <a href="#ai-lab">AI Visualization Lab</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/projects-data.js"></script>
+  <script src="./js/hero-visual.js"></script>
+  <script src="./js/ai-lab.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
